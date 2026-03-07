@@ -122,6 +122,27 @@ The last combination is normal for complete TCP sessions captured in a single fl
 
 This behavior is standard and compliant with NetFlow/IPFIX specifications. Flow exporters aggregate packets belonging to the same connection (5-tuple) to reduce data volume, combining TCP flags using bitwise OR. For detailed per-packet TCP flag analysis, use packet capture tools like tcpdump or Wireshark.
 
+## Technical Details
+
+**Index Management:**
+- **Index template**: Automatically applied to `flowcap-*` indices with optimized mappings
+- **Index pattern**: `flowcap-YYYY.MM.DD` (daily indices)
+
+**Data Enrichment:**
+- **Runtime fields**:
+  - `protocol_name` - Converts protocol numbers to names (e.g., 6 → TCP (6))
+  - `tcp_flags_readable` - Decodes TCP flags to human-readable format (e.g., 0x18 → PSH,ACK (0x18))
+- **Field formats**:
+  - `bytes` - Formatted as human-readable sizes (KB, MB, GB)
+  - `duration_ns` / `duration_sec` - Formatted as human-readable durations
+  - `src_port` / `dst_port` - Formatted as integers without decimals
+
+**Visualizations:**
+- **Total**: 23 visualizations across 3 dashboards
+- **Main dashboard**: 22 visualizations (overview, security, performance)
+- **Security dashboard**: 5 visualizations (focused on threats)
+- **Connection dashboard**: 9 visualizations (session analysis)
+
 ## Teardown
 
 ```bash
