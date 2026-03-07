@@ -1,0 +1,15 @@
+{
+  "attributes": {
+    "title": "RST Flag Analysis (Connection Resets)",
+    "visState": "{\"type\":\"table\",\"params\":{\"perPage\":10,\"showPartialRows\":false,\"showMetricsAtAllLevels\":false,\"showTotal\":false,\"totalFunc\":\"sum\",\"percentageCol\":\"\"},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"params\":{\"customLabel\":\"RST Count\"},\"schema\":\"metric\"},{\"id\":\"2\",\"enabled\":true,\"type\":\"sum\",\"params\":{\"field\":\"bytes\",\"customLabel\":\"Total Bytes\"},\"schema\":\"metric\"},{\"id\":\"3\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"src_ip\",\"orderBy\":\"1\",\"order\":\"desc\",\"size\":10,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Source IP\"},\"schema\":\"bucket\"},{\"id\":\"4\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"dst_ip\",\"orderBy\":\"1\",\"order\":\"desc\",\"size\":3,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Top Dest IP\"},\"schema\":\"bucket\"},{\"id\":\"5\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"dst_port\",\"orderBy\":\"1\",\"order\":\"desc\",\"size\":3,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Top Dest Port\"},\"schema\":\"bucket\"}],\"title\":\"RST Flag Analysis\"}",
+    "uiStateJSON": "{}",
+    "description": "Connections terminated with RST flag - potential connection failures, rejections, or attacks",
+    "version": 2,
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"index\":\"flowcap\",\"query\":{\"language\":\"kuery\",\"query\":\"tcp_flags:(\\\"0x04\\\" or \\\"0x05\\\" or \\\"0x14\\\" or \\\"0x15\\\" or \\\"0x0c\\\" or \\\"0x0d\\\" or \\\"0x1c\\\" or \\\"0x1d\\\")\"}}"
+    }
+  },
+  "references": [
+    {"name": "kibanaSavedObjectMeta.searchSourceJSON.index", "type": "index-pattern", "id": "flowcap"}
+  ]
+}

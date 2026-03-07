@@ -58,9 +58,10 @@ Once data is in Elasticsearch, import the dashboard:
 
 Then open <http://localhost:5601> → **Analytics → Dashboards → Flowcap Network Flows**.
 
-This project provides a single comprehensive dashboard with 18 visualizations organized into the following categories:
+This project provides a single comprehensive dashboard with 22 visualizations organized into the following categories:
 
 **Basic traffic analysis:**
+
 - Top 10 Source IPs by bytes and flows
 - Top 10 Destination IPs by bytes and flows
 - Traffic over time (bytes and packets)
@@ -68,19 +69,24 @@ This project provides a single comprehensive dashboard with 18 visualizations or
 - Top destination ports and source ports
 
 **Security analysis:**
+
 - Port scan detection (unique ports per source IP)
 - Short sessions (potential reconnaissance)
 - Unusual ports traffic (non-standard ports)
+- RST flag analysis (connection resets and failures)
 
 **Performance & traffic analysis:**
+
 - Top communication pairs (src→dst)
 - Average flow size by protocol
 - Packet size distribution
 - Flow duration distribution
 - TCP vs UDP traffic over time
 - TCP flags analysis
+- Long-lived connections (persistent sessions)
 
 **TCP Flags note:** TCP flags in flow records represent a bitwise OR of all flags seen during the entire flow lifetime, not individual packets. Common combinations:
+
 - `ACK (0x10)` — data acknowledgment only
 - `PSH,ACK (0x18)` — push data with acknowledgment
 - `SYN,ACK (0x12)` — connection establishment response
