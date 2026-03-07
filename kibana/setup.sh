@@ -44,8 +44,18 @@ for f in "$DIR"/objects/viz-*.json; do
   kpost "api/saved_objects/visualization/flowcap-${name#viz-}?overwrite=true" "$f"
 done
 
-echo "Creating dashboard..."
+echo "Creating main dashboard..."
 kpost "api/saved_objects/dashboard/flowcap-dashboard?overwrite=true" "$DIR/objects/dashboard.json"
 
+echo "Creating security dashboard..."
+kpost "api/saved_objects/dashboard/flowcap-security?overwrite=true" "$DIR/objects/dashboard-security.json"
+
+echo "Creating connections dashboard..."
+kpost "api/saved_objects/dashboard/flowcap-connections?overwrite=true" "$DIR/objects/dashboard-connections.json"
+
 echo ""
-echo "Done. Open $KIBANA → Analytics → Dashboards → Flowcap Network Flows"
+echo "Done. Open $KIBANA → Analytics → Dashboards"
+echo "Available dashboards:"
+echo "  - Flowcap Network Flows (main overview)"
+echo "  - Flowcap - Security Deep Dive"
+echo "  - Flowcap - Connection Analysis"

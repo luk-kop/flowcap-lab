@@ -50,15 +50,19 @@ docker compose logs vector
 
 ## Kibana setup
 
-Once data is in Elasticsearch, import the dashboard:
+Once data is in Elasticsearch, import the dashboards:
 
 ```bash
 ./kibana/setup.sh
 ```
 
-Then open <http://localhost:5601> → **Analytics → Dashboards → Flowcap Network Flows**.
+Then open <http://localhost:5601> → **Analytics → Dashboards**.
 
-This project provides a single comprehensive dashboard with 22 visualizations organized into the following categories:
+This project provides three dashboards:
+
+### 1. Flowcap Network Flows (Main Overview)
+
+Comprehensive dashboard with 22 visualizations covering all aspects of network flow analysis.
 
 **Basic traffic analysis:**
 
@@ -84,6 +88,27 @@ This project provides a single comprehensive dashboard with 22 visualizations or
 - TCP vs UDP traffic over time
 - TCP flags analysis
 - Long-lived connections (persistent sessions)
+
+### 2. Flowcap - Security Deep Dive
+
+Focused on security threats and anomalies:
+- Port scan detection
+- Short sessions (reconnaissance)
+- Unusual ports traffic
+- RST flag analysis (table and timeline)
+
+### 3. Flowcap - Connection Analysis
+
+Deep dive into connection patterns:
+- Aggregated active time (by 5-tuple) - shows total active traffic time
+- True session duration (by 5-tuple) - shows actual session duration including idle time
+- Long flow records (single export cycle)
+- Long-lived connections timeline
+- Flow duration distribution
+- Packet size distribution
+- Average flow size by protocol
+- Top communication pairs
+- TCP flags analysis
 
 **TCP Flags note:** TCP flags in flow records represent a bitwise OR of all flags seen during the entire flow lifetime, not individual packets. Common combinations:
 

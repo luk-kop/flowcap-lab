@@ -1,9 +1,9 @@
 {
   "attributes": {
-    "title": "Long-Lived Connections (Top by Duration)",
+    "title": "Long Flow Records (Single Export Cycle)",
     "visState": "{\"type\":\"table\",\"params\":{\"perPage\":15,\"showPartialRows\":false,\"showMetricsAtAllLevels\":false,\"showTotal\":false,\"totalFunc\":\"sum\",\"percentageCol\":\"\"},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"max\",\"params\":{\"field\":\"duration_sec\",\"customLabel\":\"Duration (sec)\"},\"schema\":\"metric\"},{\"id\":\"2\",\"enabled\":true,\"type\":\"sum\",\"params\":{\"field\":\"bytes\",\"customLabel\":\"Bytes\"},\"schema\":\"metric\"},{\"id\":\"3\",\"enabled\":true,\"type\":\"sum\",\"params\":{\"field\":\"packets\",\"customLabel\":\"Packets\"},\"schema\":\"metric\"},{\"id\":\"4\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"src_ip\",\"orderBy\":\"1\",\"order\":\"desc\",\"size\":15,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Source IP\"},\"schema\":\"bucket\"},{\"id\":\"5\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"dst_ip\",\"orderBy\":\"1\",\"order\":\"desc\",\"size\":1,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Dest IP\"},\"schema\":\"bucket\"},{\"id\":\"6\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"dst_port\",\"orderBy\":\"1\",\"order\":\"desc\",\"size\":1,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Dest Port\"},\"schema\":\"bucket\"}],\"title\":\"Long-Lived Connections\"}",
     "uiStateJSON": "{}",
-    "description": "Connections with longest duration - persistent sessions, downloads, or streaming",
+    "description": "Individual flow records with longest duration within single export cycle (~10s max)",
     "version": 2,
     "kibanaSavedObjectMeta": {
       "searchSourceJSON": "{\"index\":\"flowcap\",\"query\":{\"language\":\"kuery\",\"query\":\"duration_sec > 1\"}}"
