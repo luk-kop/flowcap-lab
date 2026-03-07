@@ -1,0 +1,15 @@
+{
+  "attributes": {
+    "title": "Protocol Distribution",
+    "visState": "{\"type\":\"pie\",\"params\":{\"type\":\"pie\",\"addTooltip\":true,\"addLegend\":true,\"legendPosition\":\"right\",\"isDonut\":false,\"labels\":{\"show\":true,\"values\":true,\"last_level\":true,\"truncate\":100}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"params\":{\"customLabel\":\"Flows\"},\"schema\":\"metric\"},{\"id\":\"2\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"protocol_name\",\"orderBy\":\"_count\",\"order\":\"desc\",\"size\":10,\"otherBucket\":false,\"customLabel\":\"Protocol\"},\"schema\":\"segment\"}]}",
+    "uiStateJSON": "{}",
+    "description": "",
+    "version": 2,
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"index\":\"flowcap\",\"query\":{\"language\":\"kuery\",\"query\":\"\"}}"
+    }
+  },
+  "references": [
+    {"name": "kibanaSavedObjectMeta.searchSourceJSON.index", "type": "index-pattern", "id": "flowcap"}
+  ]
+}

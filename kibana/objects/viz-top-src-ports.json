@@ -1,0 +1,15 @@
+{
+  "attributes": {
+    "title": "Top Source Ports",
+    "visState": "{\"type\":\"pie\",\"params\":{\"type\":\"pie\",\"addTooltip\":true,\"addLegend\":true,\"legendPosition\":\"right\",\"isDonut\":true,\"labels\":{\"show\":false,\"values\":true,\"last_level\":true,\"truncate\":100}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"sum\",\"params\":{\"field\":\"bytes\",\"customLabel\":\"Bytes\"},\"schema\":\"metric\"},{\"id\":\"2\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"src_port\",\"orderBy\":\"1\",\"order\":\"desc\",\"size\":10,\"otherBucket\":true,\"missingBucket\":false,\"customLabel\":\"Source Port\"},\"schema\":\"segment\"}],\"title\":\"Top Source Ports\"}",
+    "uiStateJSON": "{}",
+    "description": "",
+    "version": 2,
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"index\":\"flowcap\",\"query\":{\"language\":\"kuery\",\"query\":\"\"}}"
+    }
+  },
+  "references": [
+    {"name": "kibanaSavedObjectMeta.searchSourceJSON.index", "type": "index-pattern", "id": "flowcap"}
+  ]
+}

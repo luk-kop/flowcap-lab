@@ -1,0 +1,15 @@
+{
+  "attributes": {
+    "title": "Short Sessions (Potential Recon)",
+    "visState": "{\"type\":\"table\",\"params\":{\"perPage\":10,\"showPartialRows\":false,\"showMetricsAtAllLevels\":false,\"showTotal\":false,\"totalFunc\":\"sum\",\"percentageCol\":\"\"},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"params\":{\"customLabel\":\"Flow Count\"},\"schema\":\"metric\"},{\"id\":\"2\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"src_ip\",\"orderBy\":\"1\",\"order\":\"desc\",\"size\":10,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Source IP\"},\"schema\":\"bucket\"},{\"id\":\"3\",\"enabled\":true,\"type\":\"avg\",\"params\":{\"field\":\"bytes\",\"customLabel\":\"Avg Bytes\"},\"schema\":\"metric\"}],\"title\":\"Short Sessions\"}",
+    "uiStateJSON": "{}",
+    "description": "",
+    "version": 2,
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"index\":\"flowcap\",\"query\":{\"language\":\"kuery\",\"query\":\"bytes < 1000\"}}"
+    }
+  },
+  "references": [
+    {"name": "kibanaSavedObjectMeta.searchSourceJSON.index", "type": "index-pattern", "id": "flowcap"}
+  ]
+}

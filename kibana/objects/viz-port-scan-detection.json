@@ -1,0 +1,15 @@
+{
+  "attributes": {
+    "title": "Potential Port Scans (Unique Ports per Source IP)",
+    "visState": "{\"type\":\"table\",\"params\":{\"perPage\":10,\"showPartialRows\":false,\"showMetricsAtAllLevels\":false,\"showTotal\":false,\"totalFunc\":\"sum\",\"percentageCol\":\"\"},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"cardinality\",\"params\":{\"field\":\"dst_port\",\"customLabel\":\"Unique Ports\"},\"schema\":\"metric\"},{\"id\":\"2\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"src_ip\",\"orderBy\":\"1\",\"order\":\"desc\",\"size\":10,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Source IP\"},\"schema\":\"bucket\"}],\"title\":\"Potential Port Scans\"}",
+    "uiStateJSON": "{}",
+    "description": "",
+    "version": 2,
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"index\":\"flowcap\",\"query\":{\"language\":\"kuery\",\"query\":\"\"}}"
+    }
+  },
+  "references": [
+    {"name": "kibanaSavedObjectMeta.searchSourceJSON.index", "type": "index-pattern", "id": "flowcap"}
+  ]
+}

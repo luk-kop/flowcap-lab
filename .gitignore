@@ -1,0 +1,21 @@
+# Elasticsearch data
+data/
+
+# Docker volumes
+*.log
+
+# Kiro CLI
+.kiro/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+flowcap

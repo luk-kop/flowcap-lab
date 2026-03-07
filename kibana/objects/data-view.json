@@ -1,0 +1,13 @@
+{
+  "data_view": {
+    "id": "flowcap",
+    "title": "flowcap-*",
+    "timeFieldName": "timestamp",
+    "fieldFormats": {
+      "bytes": {
+        "id": "bytes"
+      }
+    }
+  },
+  "override": true
+}

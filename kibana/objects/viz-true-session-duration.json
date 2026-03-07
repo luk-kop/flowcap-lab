@@ -1,0 +1,15 @@
+{
+  "attributes": {
+    "title": "True Session Duration (by 5-tuple)",
+    "visState": "{\"type\":\"table\",\"params\":{\"perPage\":15,\"showPartialRows\":false,\"showMetricsAtAllLevels\":false,\"showTotal\":false,\"totalFunc\":\"sum\",\"percentageCol\":\"\"},\"aggs\":[{\"id\":\"4\",\"enabled\":true,\"type\":\"count\",\"params\":{\"customLabel\":\"Flow Records\"},\"schema\":\"metric\"},{\"id\":\"1\",\"enabled\":true,\"type\":\"max\",\"params\":{\"field\":\"timestamp\",\"customLabel\":\"Last Seen\"},\"schema\":\"metric\"},{\"id\":\"2\",\"enabled\":true,\"type\":\"min\",\"params\":{\"field\":\"timestamp\",\"customLabel\":\"First Seen\"},\"schema\":\"metric\"},{\"id\":\"3\",\"enabled\":true,\"type\":\"sum\",\"params\":{\"field\":\"bytes\",\"customLabel\":\"Total Bytes\"},\"schema\":\"metric\"},{\"id\":\"5\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"src_ip\",\"orderBy\":\"4\",\"order\":\"desc\",\"size\":15,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Source IP\"},\"schema\":\"bucket\"},{\"id\":\"6\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"dst_ip\",\"orderBy\":\"4\",\"order\":\"desc\",\"size\":1,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Dest IP\"},\"schema\":\"bucket\"},{\"id\":\"7\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"src_port\",\"orderBy\":\"4\",\"order\":\"desc\",\"size\":1,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Src Port\"},\"schema\":\"bucket\"},{\"id\":\"8\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"dst_port\",\"orderBy\":\"4\",\"order\":\"desc\",\"size\":1,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Dest Port\"},\"schema\":\"bucket\"},{\"id\":\"9\",\"enabled\":true,\"type\":\"terms\",\"params\":{\"field\":\"protocol_name\",\"orderBy\":\"4\",\"order\":\"desc\",\"size\":1,\"otherBucket\":false,\"missingBucket\":false,\"customLabel\":\"Proto\"},\"schema\":\"bucket\"}],\"title\":\"True Session Duration\"}",
+    "uiStateJSON": "{}",
+    "description": "Shows actual session duration from first to last packet (including idle time)",
+    "version": 2,
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"index\":\"flowcap\",\"query\":{\"language\":\"kuery\",\"query\":\"\"}}"
+    }
+  },
+  "references": [
+    {"name": "kibanaSavedObjectMeta.searchSourceJSON.index", "type": "index-pattern", "id": "flowcap"}
+  ]
+}
