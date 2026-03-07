@@ -1,0 +1,18 @@
+[sources.flowcap]
+type = "stdin"
+
+[transforms.parse]
+type = "remap"
+inputs = ["flowcap"]
+source = '''
+. = parse_json!(.message)
+.timestamp = from_unix_timestamp!(to_int!(.timestamp))
+'''
+
+[sinks.elasticsearch]
+type = "elasticsearch"
+inputs = ["parse"]
+endpoints = ["http://elasticsearch:9200"]
+
+[sinks.elasticsearch.bulk]
+index = "flowcap-%Y.%m.%d"
